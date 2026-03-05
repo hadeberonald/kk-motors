@@ -3,11 +3,11 @@
 import { useState, useEffect } from 'react'
 import { X } from 'lucide-react'
 
-const WHATSAPP_NUMBER = '27113623114'
+const WHATSAPP_NUMBER = '27797050912'
 
 export default function WhatsAppWidget() {
   const [isOpen, setIsOpen] = useState(false)
-  const [message, setMessage] = useState("Hi Dealz On Wheelz, I'd like to find out more about your vehicles.")
+  const [message, setMessage] = useState("Hi KK Motors, I'd like to find out more about your vehicles.")
   const [showBubble, setShowBubble] = useState(false)
   const [dismissed, setDismissed] = useState(false)
 
@@ -29,30 +29,30 @@ export default function WhatsAppWidget() {
           className="fixed bottom-24 right-6 z-[90] cursor-pointer"
           onClick={() => { setIsOpen(true); setShowBubble(false) }}
         >
-          <div className="relative bg-dark-card border border-dark-border rounded-xl px-4 py-3 text-sm text-white shadow-glow-sm max-w-[200px]">
+          <div className="relative bg-white border border-neutral-200 shadow-card rounded-sm px-4 py-3 text-sm text-neutral-700 max-w-[200px]">
             <button
               onClick={e => { e.stopPropagation(); setShowBubble(false); setDismissed(true) }}
-              className="absolute -top-2 -right-2 w-5 h-5 bg-dark-border rounded-full flex items-center justify-center text-mid hover:text-white transition-colors"
+              className="absolute -top-2 -right-2 w-5 h-5 bg-neutral-200 rounded-full flex items-center justify-center text-neutral-500 hover:text-neutral-900 transition-colors"
             >
               <X className="w-2.5 h-2.5" />
             </button>
             Chat with us on WhatsApp
-            <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-dark-card border-r border-b border-dark-border rotate-45" />
+            <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white border-r border-b border-neutral-200 rotate-45" />
           </div>
         </div>
       )}
 
       {/* Panel */}
       {isOpen && (
-        <div className="fixed bottom-24 right-6 z-[90] w-80 rounded-xl overflow-hidden shadow-glow border border-dark-border">
+        <div className="fixed bottom-24 right-6 z-[90] w-80 rounded-sm overflow-hidden shadow-card-hover border border-neutral-200">
           <div className="bg-[#25D366] px-5 py-4 flex items-center justify-between">
             <div className="flex items-center gap-3">
               <div className="w-9 h-9 rounded-full bg-white/20 flex items-center justify-center">
                 <WhatsAppSVG className="w-5 h-5 text-white" />
               </div>
               <div>
-                <p className="text-white font-semibold text-sm">Dealz On Wheelz</p>
-                <p className="text-white/70 text-xs">Usually replies within minutes</p>
+                <p className="text-white font-display font-700 text-sm uppercase">KK Motors</p>
+                <p className="text-white/70 text-xs">Typically replies within minutes</p>
               </div>
             </div>
             <button onClick={() => setIsOpen(false)} className="text-white/80 hover:text-white transition-colors">
@@ -60,15 +60,17 @@ export default function WhatsAppWidget() {
             </button>
           </div>
           <div className="bg-[#ECE5DD] p-4">
-            <div className="bg-white rounded-xl rounded-tl-none px-3 py-2.5 shadow-sm max-w-[85%] mb-4">
-              <p className="text-sm text-gray-700">Hi there! How can we help you today? Send us a message and we'll get back to you right away.</p>
-              <p className="text-[10px] text-gray-400 text-right mt-1">Dealz On Wheelz</p>
+            <div className="bg-white rounded-sm rounded-tl-none px-3 py-2.5 shadow-sm max-w-[85%] mb-4">
+              <p className="text-sm text-neutral-700 font-light">
+                Hi there — how can we help? Whether you&apos;re buying or selling, we&apos;re here.
+              </p>
+              <p className="text-[10px] text-neutral-400 text-right mt-1">KK Motors</p>
             </div>
             <div className="bg-white rounded-full flex items-center gap-2 px-4 py-2 shadow-sm">
               <textarea
                 value={message}
                 onChange={e => setMessage(e.target.value)}
-                className="flex-1 text-sm text-gray-700 resize-none outline-none bg-transparent leading-snug max-h-24"
+                className="flex-1 text-sm text-neutral-700 resize-none outline-none bg-transparent leading-snug max-h-24"
                 rows={2}
                 placeholder="Type a message..."
               />

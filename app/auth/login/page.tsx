@@ -44,30 +44,41 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="pt-20 min-h-screen bg-dark flex items-center justify-center">
+    <div className="pt-16 min-h-screen bg-neutral-50 flex items-center justify-center">
       <div className="max-w-md w-full mx-5">
+
+        {/* Header */}
         <div className="text-center mb-10">
-          <div className="divider-glow mx-auto mb-6" />
-          <h1 className="text-4xl font-bold text-white mb-2">
-            Staff <span className="text-accent text-glow">{isSignUp ? 'Sign Up' : 'Login'}</span>
+          <div className="flex items-center justify-center gap-2 mb-4">
+            <div className="w-10 h-10 bg-brand-red flex items-center justify-center">
+              <span className="text-white font-display font-900 text-sm">KK</span>
+            </div>
+            <span className="font-display font-800 text-2xl text-neutral-900 uppercase">KK Motors</span>
+          </div>
+          <div className="w-10 h-0.5 bg-brand-red mx-auto mb-4" />
+          <h1 className="font-display font-900 text-3xl text-neutral-900 uppercase">
+            Staff {isSignUp ? 'Sign Up' : 'Login'}
           </h1>
-          <p className="text-mid text-sm">
+          <p className="text-neutral-500 text-sm font-light mt-2">
             {isSignUp ? 'Create your staff account' : 'Sign in to access the dashboard'}
           </p>
         </div>
 
-        <div className="card-glow p-8">
+        <div className="bg-white border border-neutral-200 p-8 shadow-card">
+          {/* Red top stripe */}
+          <div className="h-1 bg-brand-red -mx-8 -mt-8 mb-8" />
+
           {error && (
-            <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 text-red-400 text-sm rounded-lg">
+            <div className="mb-6 p-4 bg-brand-red/10 border border-brand-red/20 text-brand-red text-sm">
               {error}
             </div>
           )}
           {success && (
-            <div className="mb-6 p-4 bg-accent/10 border border-accent/30 text-accent text-sm rounded-lg">
+            <div className="mb-6 p-4 bg-emerald-50 border border-emerald-200 text-emerald-700 text-sm">
               {success}
-              <div className="mt-2 text-xs text-mid">
+              <div className="mt-2 text-xs text-neutral-500">
                 Run this in Supabase SQL Editor:
-                <code className="bg-dark p-1.5 rounded block mt-1 text-accent font-mono">
+                <code className="bg-neutral-100 p-1.5 block mt-1 text-neutral-700 font-mono text-xs">
                   UPDATE users SET role = 'admin' WHERE email = '{email}';
                 </code>
               </div>
@@ -77,18 +88,18 @@ export default function LoginPage() {
           <form onSubmit={handleAuth} className="space-y-5">
             {isSignUp && (
               <div>
-                <label className="block text-xs font-semibold text-mid uppercase tracking-wide mb-1.5">Full Name</label>
+                <label className="block text-xs font-display font-700 text-neutral-500 uppercase tracking-widest mb-1.5">Full Name</label>
                 <input type="text" value={fullName} onChange={e => setFullName(e.target.value)} required className="input-field" placeholder="Jane Doe" />
               </div>
             )}
             <div>
-              <label className="block text-xs font-semibold text-mid uppercase tracking-wide mb-1.5">Email Address</label>
-              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required className="input-field" placeholder="you@dealzonwheelz.co.za" />
+              <label className="block text-xs font-display font-700 text-neutral-500 uppercase tracking-widest mb-1.5">Email Address</label>
+              <input type="email" value={email} onChange={e => setEmail(e.target.value)} required className="input-field" placeholder="you@kk-motors.co.za" />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-mid uppercase tracking-wide mb-1.5">Password</label>
+              <label className="block text-xs font-display font-700 text-neutral-500 uppercase tracking-widest mb-1.5">Password</label>
               <input type="password" value={password} onChange={e => setPassword(e.target.value)} required minLength={6} className="input-field" placeholder="••••••••" />
-              {isSignUp && <p className="text-xs text-mid mt-1">Minimum 6 characters</p>}
+              {isSignUp && <p className="text-xs text-neutral-400 mt-1 font-light">Minimum 6 characters</p>}
             </div>
             <button type="submit" disabled={loading} className="btn-primary w-full py-3.5 disabled:opacity-50 gap-2">
               {isSignUp ? <UserPlus className="w-4 h-4" /> : <LogIn className="w-4 h-4" />}
@@ -97,11 +108,13 @@ export default function LoginPage() {
           </form>
 
           <div className="mt-6 flex flex-col items-center gap-3">
-            <button onClick={() => { setIsSignUp(o => !o); setError(''); setSuccess('') }}
-              className="text-sm text-mid hover:text-accent transition-colors">
+            <button
+              onClick={() => { setIsSignUp(o => !o); setError(''); setSuccess('') }}
+              className="text-sm text-neutral-400 hover:text-brand-red transition-colors font-light"
+            >
               {isSignUp ? 'Already have an account? Sign In' : 'Need an account? Sign Up'}
             </button>
-            <Link href="/" className="text-sm text-mid hover:text-accent transition-colors">
+            <Link href="/" className="text-sm text-neutral-400 hover:text-brand-red transition-colors font-light">
               Back to Home
             </Link>
           </div>

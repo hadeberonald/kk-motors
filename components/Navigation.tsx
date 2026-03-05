@@ -5,18 +5,16 @@ import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import { supabase } from '@/lib/supabase'
 import { useRouter, usePathname } from 'next/navigation'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ChevronRight } from 'lucide-react'
 
 export default function Navigation() {
   const [user, setUser] = useState<any>(null)
   const [isOpen, setIsOpen] = useState(false)
-  
+  const [scrolled, setScrolled] = useState(false)
+
   const router = useRouter()
   const pathname = usePathname()
   const isAdminPage = pathname?.startsWith('/dashboard') || pathname?.startsWith('/admin')
-
-  useEffect(() => {
-  }, [])
 
   useEffect(() => {
     supabase.auth.getUser().then(({ data: { user } }) => setUser(user))
@@ -28,6 +26,12 @@ export default function Navigation() {
 
   useEffect(() => { setIsOpen(false) }, [pathname])
 
+  useEffect(() => {
+    const handler = () => setScrolled(window.scrollY > 10)
+    window.addEventListener('scroll', handler)
+    return () => window.removeEventListener('scroll', handler)
+  }, [])
+
   const handleSignOut = async () => {
     await supabase.auth.signOut()
     setIsOpen(false)
@@ -35,9 +39,9 @@ export default function Navigation() {
   }
 
   const navLinks = [
-    { href: '/',         label: 'Home' },
-    { href: '/vehicles', label: 'Our Stock' },
-    { href: '/contact',  label: 'Contact' },
+    { href: '/',          label: 'Home' },
+    { href: '/vehicles',  label: 'Stock' },
+    { href: '/contact',   label: 'Contact' },
   ]
 
   const isActive = (href: string) =>
@@ -45,30 +49,36 @@ export default function Navigation() {
 
   return (
     <>
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-[#000000] border-b border-white/8 shadow-lg">
-        <div className="max-w-7xl mx-auto px-5 sm:px-6 py-3">
-          <div className="flex items-center justify-between gap-8">
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
+        scrolled
+          ? 'bg-white border-b border-neutral-200 shadow-sm'
+          : 'bg-white border-b border-neutral-100'
+      }`}>
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <div className="flex items-center justify-between h-16">
 
             {/* Logo */}
-            <Link href="/" className="flex-shrink-0">
+            <Link href="/" className="flex items-center flex-shrink-0">
               <Image
-                src="/logo.jpg"
-                alt="Dealz On Wheelz"
-                width={160}
+                src="/logo.png"
+                alt="KK Motors"
+                width={120}
                 height={48}
-                className="h-12 w-auto object-contain"
+                className="h-10 w-auto object-contain"
                 priority
               />
             </Link>
 
-            {/* Desktop links */}
-            <div className="hidden md:flex items-center gap-7">
+            {/* Desktop nav */}
+            <div className="hidden md:flex items-center gap-8">
               {navLinks.map(({ href, label }) => (
                 <Link
                   key={href}
                   href={href}
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    isActive(href) ? 'text-accent' : 'text-mid hover:text-white'
+                  className={`font-display font-600 text-sm uppercase tracking-widest transition-colors duration-200 ${
+                    isActive(href)
+                      ? 'text-brand-red'
+                      : 'text-neutral-700 hover:text-brand-red'
                   }`}
                 >
                   {label}
@@ -77,8 +87,8 @@ export default function Navigation() {
               {user && (
                 <Link
                   href="/dashboard"
-                  className={`text-sm font-medium transition-colors duration-200 ${
-                    pathname?.startsWith('/dashboard') ? 'text-accent' : 'text-mid hover:text-white'
+                  className={`font-display font-600 text-sm uppercase tracking-widest transition-colors duration-200 ${
+                    pathname?.startsWith('/dashboard') ? 'text-brand-red' : 'text-neutral-700 hover:text-brand-red'
                   }`}
                 >
                   Dashboard
@@ -87,7 +97,7 @@ export default function Navigation() {
               {user && isAdminPage && (
                 <button
                   onClick={handleSignOut}
-                  className="text-sm font-medium text-mid hover:text-white transition-colors duration-200"
+                  className="font-display font-600 text-sm uppercase tracking-widest text-neutral-500 hover:text-brand-red transition-colors"
                 >
                   Sign Out
                 </button>
@@ -96,18 +106,24 @@ export default function Navigation() {
 
             {/* CTA */}
             <div className="hidden md:flex items-center gap-3">
+              <a
+                href="tel:0797050912"
+                className="font-display font-700 text-sm text-neutral-700 hover:text-brand-red transition-colors tracking-wide"
+              >
+                079 705 0912
+              </a>
               <Link href="/vehicles" className="btn-primary text-sm py-2.5 px-5">
-                Browse Stock
+                View Stock
               </Link>
             </div>
 
             {/* Mobile hamburger */}
             <button
               onClick={() => setIsOpen(o => !o)}
-              className="md:hidden text-mid hover:text-white transition-colors p-2"
+              className="md:hidden text-neutral-700 hover:text-brand-red transition-colors p-2"
               aria-label="Toggle menu"
             >
-              {isOpen ? <X size={24} /> : <Menu size={24} />}
+              {isOpen ? <X size={22} /> : <Menu size={22} />}
             </button>
           </div>
         </div>
@@ -119,51 +135,62 @@ export default function Navigation() {
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        <div className="absolute inset-0 bg-black/70 backdrop-blur-sm" onClick={() => setIsOpen(false)} />
+        <div className="absolute inset-0 bg-black/50" onClick={() => setIsOpen(false)} />
         <div
-          className={`absolute top-0 right-0 h-full w-72 bg-[#000000] border-l border-dark-border shadow-2xl transform transition-transform duration-300 ease-in-out ${
+          className={`absolute top-0 right-0 h-full w-72 bg-white shadow-2xl transform transition-transform duration-300 ease-in-out ${
             isOpen ? 'translate-x-0' : 'translate-x-full'
           }`}
         >
-          <div className="flex justify-between items-center p-5 border-b border-dark-border">
+          {/* Mobile header */}
+          <div className="flex justify-between items-center px-5 py-4 border-b border-neutral-100">
             <Image
-              src="/logo.jpg"
-              alt="Dealz On Wheelz"
-              width={130}
+              src="/logo.png"
+              alt="KK Motors"
+              width={100}
               height={40}
-              className="h-10 w-auto object-contain"
+              className="h-8 w-auto object-contain"
             />
-            <button onClick={() => setIsOpen(false)} className="text-mid hover:text-white p-1">
-              <X size={22} />
+            <button onClick={() => setIsOpen(false)} className="text-neutral-500 hover:text-neutral-900 p-1">
+              <X size={20} />
             </button>
           </div>
+
           <div className="flex flex-col p-5 gap-1">
             {navLinks.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className={`py-3 px-3 rounded-lg text-base font-medium transition-colors ${
+                className={`py-3 px-3 font-display font-600 uppercase tracking-widest text-sm transition-colors flex items-center justify-between ${
                   isActive(href)
-                    ? 'text-accent bg-accent/10'
-                    : 'text-mid hover:text-white hover:bg-white/5'
+                    ? 'text-brand-red bg-brand-red/5'
+                    : 'text-neutral-700 hover:text-brand-red hover:bg-neutral-50'
                 }`}
               >
                 {label}
+                <ChevronRight className="w-4 h-4 opacity-40" />
               </Link>
             ))}
             {user && (
-              <Link href="/dashboard" className="py-3 px-3 rounded-lg text-base font-medium text-mid hover:text-white hover:bg-white/5 transition-colors">
-                Dashboard
+              <Link href="/dashboard" className="py-3 px-3 font-display font-600 uppercase tracking-widest text-sm text-neutral-700 hover:text-brand-red transition-colors flex items-center justify-between">
+                Dashboard <ChevronRight className="w-4 h-4 opacity-40" />
               </Link>
             )}
             {user && isAdminPage && (
-              <button onClick={handleSignOut} className="py-3 px-3 rounded-lg text-base font-medium text-mid hover:text-white hover:bg-white/5 transition-colors text-left mt-4 border-t border-dark-border pt-4">
+              <button onClick={handleSignOut} className="py-3 px-3 font-display font-600 uppercase tracking-widest text-sm text-neutral-500 hover:text-brand-red transition-colors text-left mt-2 border-t border-neutral-100 pt-4">
                 Sign Out
               </button>
             )}
-            <div className="mt-4 pt-4 border-t border-dark-border">
+
+            <div className="mt-6 pt-4 border-t border-neutral-100 space-y-3">
+              <a
+                href="tel:0797050912"
+                className="flex items-center justify-center gap-2 w-full py-3 border-2 border-neutral-200 font-display font-700 text-sm uppercase tracking-wide text-neutral-700 hover:border-brand-red hover:text-brand-red transition-all"
+                style={{ clipPath: 'polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%)' }}
+              >
+                079 705 0912
+              </a>
               <Link href="/vehicles" className="btn-primary w-full justify-center">
-                Browse Stock
+                View Stock
               </Link>
             </div>
           </div>

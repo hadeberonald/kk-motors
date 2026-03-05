@@ -11,20 +11,20 @@ import {
 } from 'lucide-react'
 import { useParams, useRouter } from 'next/navigation'
 
-const WHATSAPP_NUMBER = '27113623114'
+const WHATSAPP_NUMBER = '27797050912'
 
 function buildVehicleWhatsAppUrl(vehicle: Vehicle) {
   const price = new Intl.NumberFormat('en-ZA', { style: 'currency', currency: 'ZAR', minimumFractionDigits: 0 }).format(vehicle.price)
   const mileage = new Intl.NumberFormat('en-ZA').format(vehicle.mileage)
   const message =
-`Hi Dealz On Wheelz! I am interested in the following vehicle:
+`Hi KK Motors, I am interested in the following vehicle:
 
 ${vehicle.year} ${vehicle.make} ${vehicle.model}
 Price: ${price}
 Mileage: ${mileage} km
 Colour: ${vehicle.color}
 
-Could you please provide more details or arrange a test drive?
+Please provide more details or arrange a viewing.
 (Vehicle ref: ${vehicle.id})`
   return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`
 }
@@ -45,19 +45,7 @@ interface Vehicle {
   vin: string | null; license_plate: string | null; registration_date: string | null
   warranty: boolean; warranty_expiry: string | null; service_history: boolean
   images: string[]; status: string; airbags: number; owners_count: number
-  abs: boolean; traction_control: boolean; stability_control: boolean; hill_assist: boolean
-  lane_assist: boolean; blind_spot_monitor: boolean; rear_cross_traffic: boolean
-  adaptive_cruise: boolean; auto_emergency_brake: boolean; alarm_system: boolean
-  immobilizer: boolean; central_locking: boolean; isofix: boolean; aircon: boolean
-  climate_control: boolean; rear_ac: boolean; cruise_control: boolean; power_steering: boolean
-  electric_seats: boolean; memory_seats: boolean; heated_seats: boolean; leather_seats: boolean
-  bluetooth: boolean; usb_port: boolean; aux_input: boolean; touchscreen: boolean
-  navigation: boolean; multimedia_system: boolean; apple_carplay: boolean; android_auto: boolean
-  reverse_camera: boolean; parking_sensors: boolean; electric_windows: boolean
-  electric_mirrors: boolean; keyless_entry: boolean; keyless_start: boolean; sunroof: boolean
-  panoramic_roof: boolean; paddle_shifters: boolean; sport_mode: boolean; eco_mode: boolean
-  alloy_wheels: boolean; fog_lights: boolean; xenon_lights: boolean; led_lights: boolean
-  daytime_running_lights: boolean; tow_bar: boolean; roof_rails: boolean; warranty_remaining: boolean
+  [key: string]: any
 }
 
 function Lightbox({ imgs, startIdx, onClose }: { imgs: string[]; startIdx: number; onClose: () => void }) {
@@ -84,8 +72,8 @@ function Lightbox({ imgs, startIdx, onClose }: { imgs: string[]; startIdx: numbe
   return (
     <div className="fixed inset-0 z-[200] bg-black flex flex-col" onClick={onClose}>
       <div className="flex-shrink-0 flex items-center justify-between px-4 py-3 bg-black/80" onClick={e => e.stopPropagation()}>
-        <span className="text-white/60 text-sm">{idx + 1} / {imgs.length}</span>
-        <button onClick={onClose} className="w-11 h-11 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors">
+        <span className="font-display font-600 text-white/50 text-sm">{idx + 1} / {imgs.length}</span>
+        <button onClick={onClose} className="w-10 h-10 bg-white/10 hover:bg-brand-red text-white flex items-center justify-center transition-colors">
           <X className="w-5 h-5" />
         </button>
       </div>
@@ -93,10 +81,10 @@ function Lightbox({ imgs, startIdx, onClose }: { imgs: string[]; startIdx: numbe
         <Image key={idx} src={imgs[idx]} alt="" fill className="object-contain" sizes="100vw" priority />
         {imgs.length > 1 && (
           <>
-            <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all">
+            <button onClick={prev} className="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition-all">
               <ChevronLeft className="w-6 h-6" />
             </button>
-            <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-11 h-11 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all">
+            <button onClick={next} className="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-10 h-10 bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition-all">
               <ChevronRight className="w-6 h-6" />
             </button>
           </>
@@ -106,7 +94,10 @@ function Lightbox({ imgs, startIdx, onClose }: { imgs: string[]; startIdx: numbe
         <div className="flex-shrink-0 bg-black/80 py-3 px-4" onClick={e => e.stopPropagation()}>
           <div className="flex gap-2 justify-center overflow-x-auto pb-1">
             {imgs.map((img, i) => (
-              <button key={i} onClick={() => setIdx(i)} className={`relative h-14 w-20 flex-shrink-0 rounded-lg overflow-hidden border-2 transition-all ${i === idx ? 'border-accent shadow-glow-sm' : 'border-white/15 hover:border-accent/50'}`}>
+              <button key={i} onClick={() => setIdx(i)}
+                className={`relative h-14 w-20 flex-shrink-0 overflow-hidden border-2 transition-all ${
+                  i === idx ? 'border-brand-red' : 'border-white/15 hover:border-brand-red/50'
+                }`}>
                 <Image src={img} alt="" fill className="object-cover" sizes="80px" />
               </button>
             ))}
@@ -141,19 +132,19 @@ export default function VehicleDetailPage() {
   const wrap          = (i: number, len: number) => ((i % len) + len) % len
 
   if (loading) return (
-    <div className="pt-20 min-h-screen flex items-center justify-center bg-dark">
+    <div className="pt-16 min-h-screen flex items-center justify-center bg-white">
       <div className="text-center">
-        <div className="w-10 h-10 border-2 border-accent border-t-transparent rounded-full animate-spin mx-auto" />
-        <p className="mt-4 text-mid text-sm">Loading vehicle details...</p>
+        <div className="w-10 h-10 border-2 border-brand-red border-t-transparent rounded-full animate-spin mx-auto" />
+        <p className="mt-4 text-neutral-500 text-sm font-light">Loading vehicle details...</p>
       </div>
     </div>
   )
 
   if (!vehicle) return (
-    <div className="pt-20 min-h-screen flex items-center justify-center bg-dark">
+    <div className="pt-16 min-h-screen flex items-center justify-center bg-white">
       <div className="text-center">
-        <p className="text-mid mb-4">Vehicle not found.</p>
-        <Link href="/vehicles" className="btn-outline">Back to Stock</Link>
+        <p className="text-neutral-500 mb-4 font-light">Vehicle not found.</p>
+        <Link href="/vehicles" className="btn-outline-dark">Back to Stock</Link>
       </div>
     </div>
   )
@@ -161,16 +152,16 @@ export default function VehicleDetailPage() {
   const imgs = vehicle.images || []
 
   return (
-    <div className="pt-20 min-h-screen bg-dark">
+    <div className="pt-16 min-h-screen bg-white">
       {lightboxOpen && imgs.length > 0 && (
         <Lightbox imgs={imgs} startIdx={lightboxStart} onClose={() => setLightboxOpen(false)} />
       )}
 
       {/* Back bar */}
-      <div className="bg-dark-light border-b border-dark-border py-4">
+      <div className="bg-neutral-50 border-b border-neutral-200 py-4">
         <div className="max-w-7xl mx-auto px-6">
-          <Link href="/vehicles" className="inline-flex items-center gap-2 text-mid hover:text-accent transition-colors text-sm">
-            <ArrowLeft className="w-4 h-4" /> Back to All Vehicles
+          <Link href="/vehicles" className="inline-flex items-center gap-2 text-neutral-500 hover:text-brand-red transition-colors text-sm font-display font-600 uppercase tracking-wide">
+            <ArrowLeft className="w-4 h-4" /> All Vehicles
           </Link>
         </div>
       </div>
@@ -181,37 +172,39 @@ export default function VehicleDetailPage() {
           {/* Gallery */}
           <div>
             <div
-              className="relative h-96 md:h-[480px] mb-3 rounded-xl overflow-hidden border border-dark-border cursor-pointer group"
+              className="relative h-96 md:h-[480px] mb-3 overflow-hidden border border-neutral-200 cursor-pointer group"
               onClick={() => { setLightboxStart(currentImageIndex); setLightboxOpen(true) }}
             >
               {imgs.length > 0 ? (
                 <>
                   <Image src={imgs[currentImageIndex]} alt={`${vehicle.make} ${vehicle.model}`} fill
-                    className="object-cover transition-transform duration-500 group-hover:scale-105 rounded-xl" priority sizes="(max-width: 1024px) 100vw, 50vw" />
-                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30 rounded-xl">
-                    <span className="bg-white text-black text-sm px-4 py-2 font-semibold rounded-lg">Click to Enlarge</span>
+                    className="object-cover transition-transform duration-500 group-hover:scale-105" priority sizes="(max-width: 1024px) 100vw, 50vw" />
+                  <div className="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/20">
+                    <span className="bg-white text-neutral-900 text-sm px-4 py-2 font-display font-700 uppercase tracking-wide">Enlarge</span>
                   </div>
                   {imgs.length > 1 && (
                     <>
                       <button onClick={e => { e.stopPropagation(); setCurrentIdx(i => wrap(i - 1, imgs.length)) }}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all">
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 text-neutral-900 flex items-center justify-center hover:bg-brand-red hover:text-white transition-all">
                         <ChevronLeft className="w-5 h-5" />
                       </button>
                       <button onClick={e => { e.stopPropagation(); setCurrentIdx(i => wrap(i + 1, imgs.length)) }}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/60 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all">
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 bg-white/90 text-neutral-900 flex items-center justify-center hover:bg-brand-red hover:text-white transition-all">
                         <ChevronRight className="w-5 h-5" />
                       </button>
                     </>
                   )}
                 </>
               ) : (
-                <div className="absolute inset-0 flex items-center justify-center bg-dark-light text-mid text-sm rounded-xl">No Image Available</div>
+                <div className="absolute inset-0 flex items-center justify-center bg-neutral-100 text-neutral-400 text-sm font-light">No Image Available</div>
               )}
-              <div className="absolute top-3 left-3">
-                <span className="badge-accent">{vehicle.condition}</span>
+              {/* Left red bar */}
+              <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" />
+              <div className="absolute top-3 right-3">
+                <span className="badge-red">{vehicle.condition}</span>
               </div>
               {imgs.length > 1 && (
-                <div className="absolute bottom-3 right-3 bg-black/60 text-white text-xs px-2 py-1 rounded-md">
+                <div className="absolute bottom-3 right-3 bg-black/60 text-white font-display font-600 text-xs px-2 py-1">
                   {currentImageIndex + 1}/{imgs.length}
                 </div>
               )}
@@ -221,7 +214,9 @@ export default function VehicleDetailPage() {
               <div className="grid grid-cols-6 gap-2">
                 {imgs.map((img, i) => (
                   <button key={i} onClick={() => { setCurrentIdx(i); setLightboxStart(i); setLightboxOpen(true) }}
-                    className={`relative h-16 rounded-lg overflow-hidden border-2 transition-all hover:scale-105 ${i === currentImageIndex ? 'border-accent shadow-glow-sm' : 'border-dark-border hover:border-accent/50'}`}>
+                    className={`relative h-16 overflow-hidden border-2 transition-all hover:scale-105 ${
+                      i === currentImageIndex ? 'border-brand-red' : 'border-neutral-200 hover:border-brand-red/50'
+                    }`}>
                     <Image src={img} alt="" fill className="object-cover" sizes="80px" />
                   </button>
                 ))}
@@ -232,14 +227,15 @@ export default function VehicleDetailPage() {
           {/* Details */}
           <div>
             <div className="mb-7">
-              <p className="text-xs text-mid uppercase tracking-widest mb-1">{vehicle.body_type} · {vehicle.condition}</p>
-              <h1 className="text-3xl md:text-4xl font-bold text-white mb-4 leading-tight">
+              <p className="text-xs text-neutral-400 font-display font-600 uppercase tracking-widest mb-1">{vehicle.body_type} · {vehicle.condition}</p>
+              <h1 className="font-display font-900 text-4xl md:text-5xl text-neutral-900 uppercase leading-none mb-4">
                 {vehicle.year} {vehicle.make} {vehicle.model}
               </h1>
-              <div className="text-4xl font-bold text-accent text-glow">
+              <div className="w-12 h-1 bg-brand-red mb-5" />
+              <div className="font-display font-900 text-5xl text-brand-red">
                 {formatPrice(vehicle.price)}
               </div>
-              <p className="text-mid text-sm mt-1">Cash sale · No finance</p>
+              <p className="text-neutral-400 text-sm mt-1 font-light">Cash sale only</p>
             </div>
 
             {/* Key specs */}
@@ -252,33 +248,33 @@ export default function VehicleDetailPage() {
                 { Icon: Car,      label: 'Drivetrain',   value: vehicle.drivetrain },
                 { Icon: Palette,  label: 'Colour',       value: vehicle.color },
               ].map(({ Icon, label, value }) => (
-                <div key={label} className="card p-4">
+                <div key={label} className="border border-neutral-200 p-4 group hover:border-brand-red/30 transition-colors">
                   <div className="flex items-center gap-1.5 mb-1.5">
-                    <Icon className="w-3.5 h-3.5 text-accent" />
-                    <span className="text-[10px] text-mid uppercase tracking-wide">{label}</span>
+                    <Icon className="w-3.5 h-3.5 text-brand-red" />
+                    <span className="text-[10px] text-neutral-400 font-display font-700 uppercase tracking-widest">{label}</span>
                   </div>
-                  <p className="text-base font-semibold text-white">{value}</p>
+                  <p className="text-base font-display font-700 text-neutral-900">{value}</p>
                 </div>
               ))}
             </div>
 
             {/* Specs table */}
-            <div className="card p-5 mb-7">
-              <h3 className="text-sm font-semibold text-white mb-4 pb-2 border-b border-dark-border">Specifications</h3>
+            <div className="border border-neutral-200 p-5 mb-7">
+              <h3 className="font-display font-700 text-sm text-neutral-900 uppercase tracking-wide mb-4 pb-2 border-b border-neutral-100">Specifications</h3>
               <div className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
                 {([
-                  ['Body Type', vehicle.body_type],
-                  ['Doors', String(vehicle.doors)],
-                  ['Seats', String(vehicle.seats)],
+                  ['Body Type',  vehicle.body_type],
+                  ['Doors',      String(vehicle.doors)],
+                  ['Seats',      String(vehicle.seats)],
                   vehicle.engine_size ? ['Engine', `${vehicle.engine_size}L`] : null,
-                  ['Cylinders', String(vehicle.cylinders)],
+                  ['Cylinders',  String(vehicle.cylinders)],
                   vehicle.interior_color ? ['Interior', vehicle.interior_color] : null,
                 ] as ([string, string] | null)[])
                   .filter((row): row is [string, string] => row !== null)
                   .map(([label, value]) => (
-                    <div key={label} className="flex justify-between py-1 border-b border-dark-border last:border-0">
-                      <span className="text-mid text-xs">{label}</span>
-                      <span className="font-medium text-white text-xs">{value}</span>
+                    <div key={label} className="flex justify-between py-1 border-b border-neutral-100 last:border-0">
+                      <span className="text-neutral-400 text-xs font-light">{label}</span>
+                      <span className="font-display font-600 text-neutral-900 text-xs">{value}</span>
                     </div>
                   ))}
               </div>
@@ -287,13 +283,13 @@ export default function VehicleDetailPage() {
             {/* CTAs */}
             <div className="flex flex-col sm:flex-row gap-3">
               <a href={buildVehicleWhatsAppUrl(vehicle)} target="_blank" rel="noopener noreferrer" className="flex-1">
-                <button className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white font-semibold px-6 py-3.5 rounded-lg transition-colors duration-200">
+                <button className="w-full flex items-center justify-center gap-2 bg-[#25D366] hover:bg-[#1da851] text-white font-display font-700 uppercase tracking-wide px-6 py-3.5 transition-colors duration-200">
                   <WhatsAppIcon className="w-5 h-5" />
-                  Inquire on WhatsApp
+                  Inquire via WhatsApp
                 </button>
               </a>
               <Link href="/contact" className="flex-1">
-                <button className="btn-outline w-full py-3.5">Book a Test Drive</button>
+                <button className="btn-outline-dark w-full py-3.5">Book a Viewing</button>
               </Link>
             </div>
           </div>
@@ -301,46 +297,52 @@ export default function VehicleDetailPage() {
 
         {/* Description */}
         <div className="mt-16">
-          <h2 className="text-2xl font-bold text-white mb-5">Vehicle Description</h2>
-          <div className="card p-8">
-            <p className="text-mid leading-relaxed whitespace-pre-line text-sm">{vehicle.description}</p>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-0.5 bg-brand-red" />
+            <h2 className="font-display font-700 text-2xl text-neutral-900 uppercase">Vehicle Description</h2>
+          </div>
+          <div className="border border-neutral-200 p-8">
+            <p className="text-neutral-600 leading-relaxed whitespace-pre-line text-sm font-light">{vehicle.description}</p>
           </div>
         </div>
 
         {/* Features */}
         <div className="mt-16">
-          <h2 className="text-2xl font-bold text-white mb-5">Features & Equipment</h2>
+          <div className="flex items-center gap-3 mb-6">
+            <div className="w-8 h-0.5 bg-brand-red" />
+            <h2 className="font-display font-700 text-2xl text-neutral-900 uppercase">Features & Equipment</h2>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {Object.entries(FEATURE_CATEGORIES).map(([catKey, cat]) => {
-              const enabled = cat.features.filter(f => vehicle[f.key as keyof Vehicle] === true)
+              const enabled = cat.features.filter(f => vehicle[f.key] === true)
               if (enabled.length === 0 && catKey !== 'safety' && catKey !== 'history') return null
               return (
-                <div key={catKey} className="card p-6">
-                  <h3 className="text-base font-semibold text-white mb-4 pb-2 border-b border-accent/30 flex items-center gap-2">
-                    <span className="w-1.5 h-1.5 rounded-full bg-accent shadow-glow-sm" />
+                <div key={catKey} className="border border-neutral-200 p-6">
+                  <h3 className="font-display font-700 text-sm text-neutral-900 uppercase tracking-wide mb-4 pb-2 border-b border-brand-red/20 flex items-center gap-2">
+                    <span className="w-1 h-4 bg-brand-red inline-block" />
                     {cat.title}
                   </h3>
                   <div className="space-y-2">
                     {catKey === 'safety' && vehicle.airbags > 0 && (
-                      <div className="flex items-center gap-2 text-sm text-mid">
-                        <Check className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                      <div className="flex items-center gap-2 text-sm text-neutral-600">
+                        <Check className="w-3.5 h-3.5 text-brand-red flex-shrink-0" />
                         {vehicle.airbags} Airbags
                       </div>
                     )}
                     {enabled.map(f => (
-                      <div key={f.key} className="flex items-center gap-2 text-sm text-mid">
-                        <Check className="w-3.5 h-3.5 text-accent flex-shrink-0" />
+                      <div key={f.key} className="flex items-center gap-2 text-sm text-neutral-600">
+                        <Check className="w-3.5 h-3.5 text-brand-red flex-shrink-0" />
                         {f.label}
                       </div>
                     ))}
                     {catKey === 'history' && (
-                      <div className="flex items-center gap-2 text-sm text-mid mt-2 pt-2 border-t border-dark-border">
-                        <Users className="w-3.5 h-3.5 text-accent flex-shrink-0" />
-                        <span>{vehicle.owners_count === 0 ? 'Brand New' : vehicle.owners_count === 1 ? '1 Previous Owner' : `${vehicle.owners_count} Previous Owners`}</span>
+                      <div className="flex items-center gap-2 text-sm text-neutral-600 mt-2 pt-2 border-t border-neutral-100">
+                        <Users className="w-3.5 h-3.5 text-brand-red flex-shrink-0" />
+                        <span>{vehicle.owners_count === 0 ? 'First Owner' : vehicle.owners_count === 1 ? '1 Previous Owner' : `${vehicle.owners_count} Previous Owners`}</span>
                       </div>
                     )}
                     {enabled.length === 0 && catKey !== 'safety' && catKey !== 'history' && (
-                      <p className="text-mid text-xs italic">No features listed</p>
+                      <p className="text-neutral-400 text-xs italic font-light">No features listed</p>
                     )}
                   </div>
                 </div>
@@ -352,23 +354,42 @@ export default function VehicleDetailPage() {
         {/* History */}
         {(vehicle.service_history || vehicle.warranty || vehicle.vin || vehicle.license_plate) && (
           <div className="mt-16">
-            <h2 className="text-2xl font-bold text-white mb-5">Vehicle History</h2>
-            <div className="card p-8">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-8 h-0.5 bg-brand-red" />
+              <h2 className="font-display font-700 text-2xl text-neutral-900 uppercase">Vehicle History</h2>
+            </div>
+            <div className="border border-neutral-200 p-8">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 {vehicle.service_history && (
                   <div className="flex items-start gap-3">
-                    <Wrench className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                    <div><h4 className="font-semibold text-white text-sm mb-0.5">Full Service History</h4><p className="text-mid text-xs">Complete service records available</p></div>
+                    <Wrench className="w-5 h-5 text-brand-red mt-0.5 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-display font-700 text-neutral-900 text-sm uppercase tracking-wide mb-0.5">Full Service History</h4>
+                      <p className="text-neutral-500 text-xs font-light">Complete service records available</p>
+                    </div>
                   </div>
                 )}
                 {vehicle.warranty && (
                   <div className="flex items-start gap-3">
-                    <ShieldCheck className="w-5 h-5 text-accent mt-0.5 flex-shrink-0" />
-                    <div><h4 className="font-semibold text-white text-sm mb-0.5">Warranty Coverage</h4><p className="text-mid text-xs">{vehicle.warranty_expiry ? `Valid until ${new Date(vehicle.warranty_expiry).toLocaleDateString()}` : 'Active warranty included'}</p></div>
+                    <ShieldCheck className="w-5 h-5 text-brand-red mt-0.5 flex-shrink-0" />
+                    <div>
+                      <h4 className="font-display font-700 text-neutral-900 text-sm uppercase tracking-wide mb-0.5">Warranty</h4>
+                      <p className="text-neutral-500 text-xs font-light">{vehicle.warranty_expiry ? `Valid until ${new Date(vehicle.warranty_expiry).toLocaleDateString()}` : 'Active warranty included'}</p>
+                    </div>
                   </div>
                 )}
-                {vehicle.vin && <div><h4 className="font-semibold text-white text-sm mb-0.5">VIN Number</h4><p className="text-mid text-xs font-mono">{vehicle.vin}</p></div>}
-                {vehicle.license_plate && <div><h4 className="font-semibold text-white text-sm mb-0.5">License Plate</h4><p className="text-mid text-xs font-mono">{vehicle.license_plate}</p></div>}
+                {vehicle.vin && (
+                  <div>
+                    <h4 className="font-display font-700 text-neutral-900 text-sm uppercase tracking-wide mb-0.5">VIN Number</h4>
+                    <p className="text-neutral-500 text-xs font-mono font-light">{vehicle.vin}</p>
+                  </div>
+                )}
+                {vehicle.license_plate && (
+                  <div>
+                    <h4 className="font-display font-700 text-neutral-900 text-sm uppercase tracking-wide mb-0.5">License Plate</h4>
+                    <p className="text-neutral-500 text-xs font-mono font-light">{vehicle.license_plate}</p>
+                  </div>
+                )}
               </div>
             </div>
           </div>
@@ -377,13 +398,14 @@ export default function VehicleDetailPage() {
         {/* Trust cards */}
         <div className="mt-12 grid grid-cols-1 md:grid-cols-3 gap-5">
           {[
-            { title: 'Cash Sale',         body: 'Simple, transparent cash transactions. No hidden fees or finance complications.' },
-            { title: 'Trade-In Welcome',  body: 'We offer honest trade-in valuations on your current vehicle.' },
-            { title: 'Quality Assured',   body: 'Every vehicle on our floor has been inspected before listing.' },
+            { title: 'Cash Only',         body: 'All transactions are cash. No finance delays, no bank complications.' },
+            { title: 'We Buy Vehicles',   body: 'Got a vehicle to sell? Running or not — we make offers. Call us.' },
+            { title: 'Quality Assured',   body: 'Every vehicle on our floor is assessed before it goes up for sale.' },
           ].map(({ title, body }) => (
-            <div key={title} className="card-hover p-6 text-center">
-              <h3 className="text-base font-semibold text-accent mb-2">{title}</h3>
-              <p className="text-mid text-xs leading-relaxed">{body}</p>
+            <div key={title} className="card-hover p-6 text-center group">
+              <div className="w-8 h-0.5 bg-brand-red mx-auto mb-4 group-hover:w-14 transition-all" />
+              <h3 className="font-display font-700 text-sm text-brand-red uppercase tracking-wide mb-2">{title}</h3>
+              <p className="text-neutral-500 text-xs leading-relaxed font-light">{body}</p>
             </div>
           ))}
         </div>

@@ -1,186 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=Barlow:wght@400;500;600;700&display=swap');
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --brand-red: #e40f07;
+  --brand-red-dark: #c8332d;
+  --font-display: 'Barlow Condensed', sans-serif;
+  --font-body: 'Barlow', sans-serif;
+}
+
 @layer base {
   body {
-    background-color: #0a0a0a;
-    color: #ffffff;
-    font-family: Inter, system-ui, -apple-system, sans-serif;
+    background-color: #ffffff;
+    color: #1a1a1a;
+    font-family: var(--font-body), sans-serif;
+    -webkit-font-smoothing: antialiased;
+    font-weight: 500;
   }
   * { box-sizing: border-box; }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  p, span, div, a, li, td, th, label, input, textarea, select, button {
+    font-family: var(--font-body), sans-serif;
+  }
 }
 
 @layer components {
 
   /* ── Buttons ── */
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg
-           bg-accent text-black font-semibold text-sm tracking-wide
-           transition-all duration-200
-           hover:bg-accent-light
+    @apply inline-flex items-center justify-center gap-2
+           bg-brand-red text-white
+           px-7 py-3 transition-all duration-200
            disabled:opacity-50 disabled:cursor-not-allowed;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   }
   .btn-primary:hover {
-    box-shadow: 0 0 24px rgba(85, 181, 203, 0.35);
+    background-color: var(--brand-red-dark);
+    box-shadow: 0 0 24px rgba(228, 15, 7, 0.30);
   }
 
   .btn-outline {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg
-           border border-accent text-accent font-semibold text-sm tracking-wide
-           bg-transparent transition-all duration-200
-           hover:bg-accent hover:text-black
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-brand-red text-brand-red
+           px-7 py-3 bg-transparent transition-all duration-200
            disabled:opacity-50 disabled:cursor-not-allowed;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   }
   .btn-outline:hover {
-    box-shadow: 0 0 24px rgba(85, 181, 203, 0.35);
+    @apply bg-brand-red text-white;
+    box-shadow: 0 0 24px rgba(228, 15, 7, 0.20);
   }
 
-  .btn-outline-white {
-    @apply inline-flex items-center justify-center gap-2 px-7 py-3 rounded-lg
-           text-white font-semibold text-sm tracking-wide
-           bg-transparent transition-all duration-200
+  .btn-outline-dark {
+    @apply inline-flex items-center justify-center gap-2
+           border-2 border-neutral-300 text-neutral-700
+           px-7 py-3 bg-transparent transition-all duration-200
            disabled:opacity-50 disabled:cursor-not-allowed;
-    border: 1px solid rgba(255,255,255,0.30);
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
   }
-  .btn-outline-white:hover {
-    @apply text-accent;
-    border-color: #55b5cb;
+  .btn-outline-dark:hover {
+    @apply bg-neutral-900 text-white border-neutral-900;
   }
+
+  .btn-white {
+    @apply inline-flex items-center justify-center gap-2
+           bg-white text-neutral-900
+           px-7 py-3 transition-all duration-200;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 800;
+    font-size: 0.8rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%);
+  }
+  .btn-white:hover { @apply bg-neutral-100; }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg
-           text-mid font-medium text-sm transition-all duration-200
-           hover:text-white;
-  }
-  .btn-ghost:hover {
-    background: rgba(255,255,255,0.06);
+    @apply inline-flex items-center justify-center gap-2 px-5 py-2.5
+           text-neutral-500 transition-all duration-200 hover:text-neutral-900;
+    font-family: var(--font-body), sans-serif;
+    font-weight: 600;
+    font-size: 0.875rem;
   }
 
   /* ── Cards ── */
   .card {
-    @apply bg-dark-card rounded-xl transition-all duration-300;
-    border: 1px solid #1e1e1e;
+    @apply bg-white border border-neutral-200 transition-all duration-300;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
   }
-
   .card-hover {
     @apply card;
   }
   .card-hover:hover {
-    border-color: rgba(85,181,203,0.40);
-    box-shadow: 0 0 12px rgba(85,181,203,0.22);
+    border-color: var(--brand-red);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.10), 0 0 0 1px rgba(228,15,7,0.12);
+    transform: translateY(-2px);
   }
-
+  .card-dark {
+    @apply bg-neutral-900 border border-neutral-800 transition-all duration-300;
+  }
+  /* dashboard compat */
   .card-glow {
     @apply card;
-    border-color: rgba(85,181,203,0.30);
-    box-shadow: 0 0 12px rgba(85,181,203,0.22);
+    border-color: rgba(228,15,7,0.20);
   }
 
-  /* ── Input Fields ── */
+  /* ── Inputs ── */
   .input-field {
-    @apply w-full px-4 py-3 rounded-lg bg-dark-light text-white
-           placeholder-mid text-sm transition-all duration-200 focus:outline-none;
-    border: 1px solid #1e1e1e;
+    @apply w-full px-4 py-3 bg-white border border-neutral-300 text-neutral-900
+           placeholder-neutral-400 text-sm transition-all duration-200 focus:outline-none;
+    font-family: var(--font-body), sans-serif;
+    font-weight: 500;
   }
   .input-field:focus {
-    border-color: #55b5cb;
-    box-shadow: 0 0 12px rgba(85,181,203,0.22);
+    border-color: var(--brand-red);
+    box-shadow: 0 0 0 3px rgba(228, 15, 7, 0.08);
   }
+  .input-field-light { @apply input-field; }
 
-  .input-field-light {
-    @apply w-full px-4 py-3 rounded-lg bg-white border border-gray-200 text-gray-900
-           placeholder-gray-400 text-sm transition-all duration-200 focus:outline-none;
-  }
-  .input-field-light:focus {
-    border-color: #55b5cb;
-    box-shadow: 0 0 0 3px rgba(85,181,203,0.15);
-  }
-
-  .input-field-white {
-    @apply w-full px-4 py-3 rounded-lg bg-dark-light text-white
-           placeholder-mid text-sm transition-all duration-200 focus:outline-none;
-    border: 1px solid rgba(255,255,255,0.20);
-  }
-  .input-field-white:focus {
-    border-color: #55b5cb;
-    box-shadow: 0 0 12px rgba(85,181,203,0.22);
-  }
-
-  /* ── Glow utilities ── */
-  .text-glow {
-    text-shadow: 0 0 24px rgba(85, 181, 203, 0.55);
-  }
-
-  .divider-glow {
-    @apply w-14 h-0.5 bg-accent rounded-full;
-    box-shadow: 0 0 10px rgba(85, 181, 203, 0.55);
-  }
-
-  /* ── Badges — raw CSS only, no arbitrary opacity in @apply ── */
+  /* ── Badges ── */
   .badge {
-    @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md
-           text-xs font-semibold uppercase tracking-wide;
+    @apply inline-flex items-center gap-1.5 px-2.5 py-1 text-xs uppercase;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.06em;
   }
-  .badge-accent {
-    @apply badge text-accent;
-    background: rgba(85,181,203,0.15);
-    border: 1px solid rgba(85,181,203,0.30);
+  .badge-red {
+    @apply badge text-brand-red;
+    background: rgba(228, 15, 7, 0.08);
+    border: 1px solid rgba(228, 15, 7, 0.22);
   }
   .badge-success {
-    @apply badge text-green-400;
-    background: rgba(34,197,94,0.15);
-    border: 1px solid rgba(34,197,94,0.30);
+    @apply badge text-emerald-700;
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.22);
   }
   .badge-warning {
-    @apply badge text-amber-400;
-    background: rgba(245,158,11,0.15);
-    border: 1px solid rgba(245,158,11,0.30);
+    @apply badge text-amber-700;
+    background: rgba(245, 158, 11, 0.08);
+    border: 1px solid rgba(245, 158, 11, 0.22);
   }
   .badge-danger {
-    @apply badge text-red-400;
-    background: rgba(239,68,68,0.15);
-    border: 1px solid rgba(239,68,68,0.30);
+    @apply badge text-red-700;
+    background: rgba(239, 68, 68, 0.08);
+    border: 1px solid rgba(239, 68, 68, 0.22);
   }
-  .badge-mid {
-    @apply badge text-mid;
-    background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.10);
+  .badge-neutral {
+    @apply badge text-neutral-600;
+    background: rgba(0,0,0,0.04);
+    border: 1px solid rgba(0,0,0,0.10);
+  }
+  /* compat aliases */
+  .badge-accent { @apply badge-red; }
+  .badge-mid    { @apply badge-neutral; }
+
+  /* ── Section label ── */
+  .section-label {
+    @apply text-brand-red text-xs uppercase;
+    font-family: var(--font-display), sans-serif;
+    font-weight: 700;
+    letter-spacing: 0.08em;
   }
 
-  /* ── Dashboard backward-compat aliases ── */
-  .btn-filled       { @apply btn-primary; }
-  .btn-filled-gold  { @apply btn-primary; }
-  .btn-hollow       { @apply btn-outline; }
-  .btn-hollow-gold  { @apply btn-outline; }
-  .btn-hollow-white { @apply btn-outline-white; }
-  .card-angled      { @apply card; }
+  /* ── Stripe divider ── */
+  .stripe-divider { @apply w-12 h-1 bg-brand-red; }
+
+  /* ── Dashboard compat aliases ── */
+  .text-mid          { @apply text-neutral-500; }
+  .divider-glow      { @apply stripe-divider; }
+  .text-accent       { @apply text-brand-red; }
+  .text-glow         { color: var(--brand-red); }
+  .bg-dark           { @apply bg-neutral-900; }
+  .bg-dark-light     { @apply bg-neutral-800; }
+  .bg-dark-card      { @apply bg-neutral-900; }
+  .border-dark-border{ @apply border-neutral-700; }
+  .shadow-glow       { box-shadow: 0 0 24px rgba(228,15,7,0.28); }
+  .shadow-glow-sm    { box-shadow: 0 0 12px rgba(228,15,7,0.18); }
+  .shadow-glow-lg    { box-shadow: 0 0 48px rgba(228,15,7,0.38); }
+  .btn-filled        { @apply btn-primary; }
+  .btn-hollow        { @apply btn-outline; }
 }
 
 @layer utilities {
   .text-balance { text-wrap: balance; }
+  .font-display { font-family: var(--font-display), sans-serif; }
 
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(85,181,203,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(85,181,203,0.04) 1px, transparent 1px);
-    background-size: 48px 48px;
-  }
-
-  .bg-radial-glow {
-    background: radial-gradient(
-      ellipse 70% 55% at 50% -5%,
-      rgba(85,181,203,0.14) 0%,
-      transparent 68%
+  .bg-racing-stripe {
+    background-image: repeating-linear-gradient(
+      -55deg,
+      transparent,
+      transparent 12px,
+      rgba(228,15,7,0.03) 12px,
+      rgba(228,15,7,0.03) 24px
     );
   }
 
-  .border-glow {
-    border-color: rgba(85,181,203,0.38) !important;
-    box-shadow: 0 0 14px rgba(85,181,203,0.18);
+  .bg-grid-light {
+    background-image:
+      linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
   }
 
-  .shadow-glow    { box-shadow: 0 0 24px rgba(85,181,203,0.35); }
-  .shadow-glow-sm { box-shadow: 0 0 12px rgba(85,181,203,0.22); }
-  .shadow-glow-lg { box-shadow: 0 0 48px rgba(85,181,203,0.42); }
+  .bg-grid-dark {
+    background-image:
+      linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px);
+    background-size: 40px 40px;
+  }
+
+  .bg-red-glow {
+    background: radial-gradient(
+      ellipse 70% 55% at 50% -5%,
+      rgba(228,15,7,0.16) 0%,
+      transparent 68%
+    );
+  }
 }

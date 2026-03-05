@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import Image from 'next/image'
 import Link from 'next/link'
 import { ChevronLeft, ChevronRight } from 'lucide-react'
@@ -36,20 +36,43 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
 
   if (slides.length === 0) {
     return (
-      <section className="relative min-h-[620px] bg-dark flex items-center overflow-hidden bg-grid bg-radial-glow">
-        <div className="max-w-7xl mx-auto px-6 py-32 text-center w-full">
-          <div className="divider-glow mx-auto mb-8" />
-          <h1 className="text-5xl md:text-7xl font-bold text-white mb-6 leading-tight">
-            Great Vehicles.<br />
-            <span className="text-accent text-glow">Real Deals.</span>
-          </h1>
-          <p className="text-lg text-mid max-w-2xl mx-auto mb-10">
-            Quality pre-owned vehicles in Springs, Gauteng. Every car is inspected,
-            fairly priced and ready to drive away.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link href="/vehicles" className="btn-primary text-base px-8 py-3.5">Browse Our Stock</Link>
-            <Link href="/contact" className="btn-outline-white text-base px-8 py-3.5">Get In Touch</Link>
+      <section className="relative min-h-[640px] bg-neutral-900 flex items-center overflow-hidden">
+        {/* Racing stripe bg */}
+        <div className="absolute inset-0 bg-grid-dark opacity-60" />
+        <div className="absolute inset-0 bg-red-glow" />
+        {/* Diagonal red accent */}
+        <div className="absolute right-0 top-0 bottom-0 w-1/3 bg-brand-red/8" style={{
+          clipPath: 'polygon(20% 0, 100% 0, 100% 100%, 0% 100%)'
+        }} />
+        <div className="absolute right-0 top-0 bottom-0 w-1 bg-brand-red/60" style={{
+          right: '33.333%'
+        }} />
+
+        <div className="relative max-w-7xl mx-auto px-6 py-32 w-full">
+          <div className="max-w-2xl">
+            <div className="flex items-center gap-3 mb-6">
+              <div className="w-12 h-0.5 bg-brand-red" />
+              <span className="font-display font-700 text-brand-red text-xs uppercase tracking-widest">
+                Witbank&apos;s Vehicle Specialists
+              </span>
+            </div>
+            <h1 className="font-display font-900 text-white text-6xl md:text-8xl leading-none mb-6 uppercase">
+              We Buy.<br />
+              <span className="text-brand-red">We Sell.</span><br />
+              We Deal.
+            </h1>
+            <p className="text-neutral-400 text-lg max-w-lg mb-10 font-light leading-relaxed">
+              Running or non-running, KK Motors makes offers on all vehicles.
+              Quality stock at honest prices — cash deals, no drama.
+            </p>
+            <div className="flex flex-wrap gap-4">
+              <Link href="/vehicles" className="btn-primary text-base px-8 py-3.5">
+                Browse Stock
+              </Link>
+              <Link href="/contact" className="btn-white text-base px-8 py-3.5">
+                Sell Your Vehicle
+              </Link>
+            </div>
           </div>
         </div>
       </section>
@@ -57,14 +80,12 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
   }
 
   return (
-    <section className="relative min-h-[620px] bg-dark overflow-hidden">
+    <section className="relative min-h-[640px] bg-neutral-900 overflow-hidden">
       {slides.map((slide, index) => (
         <div
           key={slide.id}
           className={`absolute inset-0 transition-all duration-700 ease-in-out ${
-            index === current
-              ? 'opacity-100 scale-100'
-              : 'opacity-0 scale-[1.02]'
+            index === current ? 'opacity-100' : 'opacity-0'
           }`}
         >
           <div className="absolute inset-0">
@@ -75,26 +96,35 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
               className="object-cover"
               priority={index === 0}
             />
-            <div className="absolute inset-0 bg-gradient-to-r from-dark/90 via-dark/60 to-dark/20" />
-            <div className="absolute inset-0 bg-gradient-to-t from-dark/60 via-transparent to-transparent" />
+            {/* Strong left-side overlay for text readability */}
+            <div className="absolute inset-0 bg-gradient-to-r from-neutral-900/95 via-neutral-900/70 to-neutral-900/20" />
+            <div className="absolute inset-0 bg-gradient-to-t from-neutral-900/60 via-transparent to-transparent" />
           </div>
 
-          <div className="relative h-full flex items-center min-h-[620px]">
-            <div className="max-w-7xl mx-auto px-6 w-full">
+          {/* Red vertical accent line */}
+          <div className="absolute left-0 top-0 bottom-0 w-1 bg-brand-red" />
+
+          <div className="relative h-full flex items-center min-h-[640px]">
+            <div className="max-w-7xl mx-auto px-8 w-full">
               <div className="max-w-2xl">
-                <div className="divider-glow mb-7" />
-                <h1 className="text-4xl md:text-6xl font-bold text-white mb-5 leading-tight">
+                <div className="flex items-center gap-3 mb-5">
+                  <div className="w-10 h-0.5 bg-brand-red" />
+                  <span className="font-display font-700 text-brand-red text-xs uppercase tracking-widest">
+                    KK Motors · Witbank
+                  </span>
+                </div>
+                <h1 className="font-display font-900 text-white text-5xl md:text-7xl leading-none mb-5 uppercase">
                   {slide.title}
                 </h1>
-                <p className="text-lg text-white/70 mb-10 max-w-xl leading-relaxed">
+                <p className="text-neutral-300 text-lg mb-10 max-w-xl font-light leading-relaxed">
                   {slide.subtitle}
                 </p>
                 <div className="flex flex-wrap gap-4">
                   <Link href="/vehicles" className="btn-primary text-base px-8 py-3.5">
                     Browse Stock
                   </Link>
-                  <Link href="/contact" className="btn-outline-white text-base px-8 py-3.5">
-                    Contact Us
+                  <Link href="/contact" className="btn-white text-base px-8 py-3.5">
+                    Sell Your Vehicle
                   </Link>
                 </div>
               </div>
@@ -103,12 +133,12 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
         </div>
       ))}
 
-      {/* Bottom bar — arrows on edges, dots centred, all on the same row */}
+      {/* Navigation controls */}
       {slides.length > 1 && (
-        <div className="absolute bottom-7 left-0 right-0 z-10 flex items-center px-6">
+        <div className="absolute bottom-8 left-0 right-0 z-10 flex items-center px-8">
           <button
             onClick={() => advance(-1)}
-            className="w-11 h-11 rounded-full bg-black/50 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all duration-200 flex-shrink-0"
+            className="w-10 h-10 border border-white/20 text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition-all duration-200 flex-shrink-0"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -117,11 +147,17 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
             {slides.map((_, i) => (
               <button
                 key={i}
-                onClick={() => { if (!animating) { setAnimating(true); setCurrent(i); setTimeout(() => setAnimating(false), 600) } }}
-                className={`rounded-full transition-all duration-300 ${
+                onClick={() => {
+                  if (!animating) {
+                    setAnimating(true)
+                    setCurrent(i)
+                    setTimeout(() => setAnimating(false), 600)
+                  }
+                }}
+                className={`transition-all duration-300 ${
                   i === current
-                    ? 'w-8 h-2 bg-accent shadow-glow-sm'
-                    : 'w-2 h-2 bg-white/30 hover:bg-white/60'
+                    ? 'w-8 h-1 bg-brand-red'
+                    : 'w-1 h-1 bg-white/30 hover:bg-white/60'
                 }`}
               />
             ))}
@@ -129,10 +165,17 @@ export default function HeroCarousel({ slides }: HeroCarouselProps) {
 
           <button
             onClick={() => advance(1)}
-            className="w-11 h-11 rounded-full bg-black/50 border border-white/15 text-white flex items-center justify-center hover:bg-accent hover:text-black hover:border-accent transition-all duration-200 flex-shrink-0"
+            className="w-10 h-10 border border-white/20 text-white flex items-center justify-center hover:bg-brand-red hover:border-brand-red transition-all duration-200 flex-shrink-0"
           >
             <ChevronRight className="w-5 h-5" />
           </button>
+        </div>
+      )}
+
+      {/* Slide counter */}
+      {slides.length > 1 && (
+        <div className="absolute top-8 right-8 font-display font-700 text-white/40 text-sm">
+          {String(current + 1).padStart(2, '0')} / {String(slides.length).padStart(2, '0')}
         </div>
       )}
     </section>
